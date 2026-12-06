@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Consulta el clima actual de diferentes ciudades del mundo.">
+    <title>ClimaApp | Dashboard del clima</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- scripts con module ya que este permite import y export 
+     y se ejecuta automaticamente en defer-->
+    <script type="module" src="scripts/main.js"></script>
+
+</head>
+
+<body>
+
+    <!-- Encabezado principal -->
+    <header class="header">
+        <div class="header-content">
+            <a href="#" class="logo">
+                <span class="logo-icon">☀</span>
+                <span>ClimaApp</span>
+            </a>
+
+            <p class="header-description">
+                Consulta el clima de cualquier ciudad
+            </p>
+        </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="container">
+
+        <!-- Presentación -->
+        <section class="welcome-section">
+            <p class="welcome-label">DASHBOARD DEL CLIMA</p>
+
+            <h1>¿Qué clima hace hoy?</h1>
+
+            <p class="welcome-description">
+                Busca una ciudad y descubre las condiciones
+                climáticas actuales.
+            </p>
+        </section>
+
+        <!-- Buscador de ciudades -->
+        <section class="search-section">
+
+            <form id="search-form" class="search-form">
+
+                <div class="input-container">
+                    <label for="city-input">Nombre de la ciudad</label>
+
+                    <input type="text" id="city-input" name="city" placeholder="Ejemplo: Armenia, Bogotá, Madrid..."
+                        autocomplete="off">
+                </div>
+
+                <button type="submit" id="search-button">
+                    Buscar clima
+                </button>
+
+            </form>
+
+            <!-- Mensajes de carga y errores -->
+            <div id="loading-message" class="loading-message" hidden>
+                Consultando información del clima...
+            </div>
+
+            <div id="error-message" class="error-message" role="alert" hidden>
+            </div>
+
+            <!-- Resultados cuando existen varias ciudades con el mismo nombre -->
+            <div id="city-results" class="city-results" hidden>
+                <h2>Selecciona la ciudad correcta</h2>
+                <div id="city-results-list"></div>
+            </div>
+
+        </section>
+
+        <!-- Información del clima -->
+        <section id="weather-section" class="weather-section" hidden>
+
+            <div class="section-heading">
+                <div>
+                    <p class="section-label">CLIMA ACTUAL</p>
+                    <h2>Información meteorológica</h2>
+                </div>
+
+                <!-- Selector de unidad de temperatura -->
+                <div class="temperature-selector">
+                    <label for="temperature-unit">Unidad:</label>
+
+                    <select id="temperature-unit">
+                        <option value="celsius">°C</option>
+                        <option value="fahrenheit">°F</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Tarjeta principal del clima -->
+            <article class="weather-card">
+
+                <div class="weather-location">
+                    <span class="location-icon">📍</span>
+
+                    <div>
+                        <h3 id="weather-city">Nombre de la ciudad</h3>
+                        <p id="weather-region">Región, país</p>
+                    </div>
+                </div>
+
+                <div class="weather-main">
+
+                    <div class="weather-icon" id="weather-icon">
+                        🌤️
+                    </div>
+
+                    <div class="temperature-container">
+                        <p id="weather-temperature" class="weather-temperature">
+                            --°
+                        </p>
+
+                        <p id="weather-description" class="weather-description">
+                            Estado del clima
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- Datos adicionales -->
+                <div class="weather-details">
+
+                    <div class="weather-detail">
+                        <span class="detail-icon">💨</span>
+                        <div>
+                            <p>Velocidad del viento</p>
+                            <strong id="weather-wind">-- km/h</strong>
+                        </div>
+                    </div>
+
+                    <div class="weather-detail">
+                        <span class="detail-icon">🕒</span>
+                        <div>
+                            <p>Hora de medición</p>
+                            <strong id="weather-time">--:--</strong>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Botón para guardar la ciudad como favorita -->
+                <div class="favorite-action">
+                    <button type="button" id="add-favorite-button">
+                        ☆ Agregar a favoritos
+                    </button>
+
+                    <p id="favorite-message" class="favorite-message" hidden>
+                    </p>
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- Historial de búsquedas -->
+        <section class="list-section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="section-label">TUS CONSULTAS</p>
+                    <h2>Historial reciente</h2>
+                </div>
+
+                <span class="list-limit">Máximo 5 ciudades</span>
+            </div>
+
+            <div id="history-list" class="city-list">
+                <p class="empty-message">
+                    Todavía no has consultado ninguna ciudad.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- Requisito adicional número 13: ciudades favoritas -->
+        <section class="list-section favorites-section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="section-label">TUS CIUDADES PREFERIDAS</p>
+                    <h2>Ciudades favoritas <span>♥</span></h2>
+                </div>
+
+                <span class="list-limit">Máximo 3 ciudades</span>
+            </div>
+
+            <div id="favorites-list" class="city-list">
+                <p class="empty-message">
+                    Todavía no tienes ciudades favoritas.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="footer">
+        <p>ClimaApp | Información proporcionada por Open-Meteo</p>
+    </footer>
+
+</body>
+
+</html>
