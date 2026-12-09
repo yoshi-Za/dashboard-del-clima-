@@ -1,0 +1,567 @@
+/* =====================================
+   1. CONFIGURACIÓN GENERAL
+   Estilos iniciales: celulares
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #0b1426;
+    --background-card: #14243d;
+    --background-input: #1c304d;
+    --primary: #38bdf8;
+    --primary-hover: #0ea5e9;
+    --text: #f1f5f9;
+    --text-secondary: #a9bad0;
+    --border: #29415f;
+    --danger: #fb7185;
+    --success: #4ade80;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* =====================================
+   2. ENCABEZADO
+===================================== */
+
+.header {
+    background-color: #101e34;
+    border-bottom: 1px solid var(--border);
+    padding: 16px 5%;
+}
+
+.header-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.logo-icon {
+    color: #facc15;
+    font-size: 28px;
+}
+
+.header-description {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+/* =====================================
+   3. CONTENEDOR PRINCIPAL
+===================================== */
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 0;
+}
+
+/* =====================================
+   4. PRESENTACIÓN
+===================================== */
+
+.welcome-section {
+    margin-bottom: 25px;
+}
+
+.welcome-label,
+.section-label {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.welcome-section h1 {
+    font-size: 27px;
+    margin: 8px 0;
+}
+
+.welcome-description {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+/* =====================================
+   5. BUSCADOR
+===================================== */
+
+.search-section {
+    background-color: var(--background-card);
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 30px;
+}
+
+.search-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.input-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.input-container label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.input-container input {
+    width: 100%;
+    padding: 13px;
+    background-color: var(--background-input);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    color: var(--text);
+}
+
+.input-container input::placeholder {
+    color: #8498b2;
+}
+
+.input-container input:focus {
+    border-color: var(--primary);
+}
+
+.search-form button,
+.favorite-action button {
+    background-color: var(--primary);
+    color: #082033;
+    border: none;
+    border-radius: 8px;
+    padding: 13px 20px;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.search-form button:hover,
+.favorite-action button:hover {
+    background-color: var(--primary-hover);
+    color: white;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* =====================================
+   6. MENSAJES Y RESULTADOS
+===================================== */
+
+.loading-message {
+    color: var(--primary);
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.error-message {
+    background-color: #3b1d2b;
+    color: var(--danger);
+    border: 1px solid #7f3348;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.city-results {
+    margin-top: 20px;
+}
+
+.city-results h2 {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+#city-results-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.city-option {
+    background-color: var(--background-input);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    color: var(--text);
+    text-align: left;
+}
+
+.city-option:hover {
+    border-color: var(--primary);
+}
+
+/* =====================================
+   7. ENCABEZADOS DE SECCIÓN
+===================================== */
+
+.section-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.section-heading h2 {
+    font-size: 19px;
+    margin-top: 4px;
+}
+
+.temperature-selector {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.temperature-selector select {
+    background-color: var(--background-input);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 7px;
+}
+
+/* =====================================
+   8. TARJETA DEL CLIMA
+===================================== */
+
+.weather-section {
+    margin-bottom: 30px;
+}
+
+.weather-card {
+    background: linear-gradient(135deg, #193653, #14243d);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+}
+
+.weather-location {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.location-icon {
+    font-size: 25px;
+}
+
+.weather-location h3 {
+    font-size: 19px;
+}
+
+.weather-location p {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.weather-main {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 25px 0;
+}
+
+.weather-icon {
+    font-size: 48px;
+}
+
+.weather-temperature {
+    font-size: 43px;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+.weather-description {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.weather-details {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    border-top: 1px solid var(--border);
+    padding-top: 18px;
+}
+
+.weather-detail {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: #1c304d;
+    padding: 14px;
+    border-radius: 10px;
+}
+
+.detail-icon {
+    font-size: 25px;
+}
+
+.weather-detail p {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.weather-detail strong {
+    font-size: 15px;
+}
+
+/* Botón de favoritos */
+
+.favorite-action {
+    margin-top: 20px;
+}
+
+.favorite-action button {
+    width: 100%;
+}
+
+.favorite-message {
+    color: var(--success);
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+/* =====================================
+   9. HISTORIAL Y FAVORITOS
+===================================== */
+
+.list-section {
+    background-color: var(--background-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 22px;
+}
+
+.list-limit {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.favorites-section .section-heading h2 span {
+    color: #fb7185;
+}
+
+.city-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.empty-message {
+    color: var(--text-secondary);
+    font-size: 13px;
+    padding: 12px 0;
+}
+
+/* Estilos para los elementos que JavaScript creará */
+
+.city-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--background-input);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 12px;
+}
+
+.city-item-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.city-item-info strong {
+    font-size: 14px;
+}
+
+.city-item-info span {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.city-item button {
+    background: none;
+    border: none;
+    color: var(--danger);
+    font-size: 18px;
+    padding: 5px;
+}
+
+.city-item button:hover {
+    color: white;
+}
+
+/* =====================================
+   10. PIE DE PÁGINA
+===================================== */
+
+.footer {
+    border-top: 1px solid var(--border);
+    padding: 20px 5%;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+/* =====================================
+   11. TABLETAS
+   A partir de 600px
+===================================== */
+
+@media (min-width: 600px) {
+
+    .header-content {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .container {
+        padding: 40px 0;
+    }
+
+    .welcome-section h1 {
+        font-size: 34px;
+    }
+
+    .search-section {
+        padding: 24px;
+    }
+
+    .search-form {
+        flex-direction: row;
+        align-items: flex-end;
+    }
+
+    .input-container {
+        flex: 1;
+    }
+
+    .search-form button {
+        min-width: 140px;
+    }
+
+    .section-heading {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .weather-card {
+        padding: 28px;
+    }
+
+    .weather-details {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .favorite-action button {
+        width: auto;
+    }
+
+    .list-section {
+        padding: 24px;
+    }
+
+}
+
+/* =====================================
+   12. COMPUTADORES
+   A partir de 900px
+===================================== */
+
+@media (min-width: 900px) {
+
+    .container {
+        padding: 50px 0;
+    }
+
+    .welcome-section h1 {
+        font-size: 40px;
+    }
+
+    .welcome-description {
+        font-size: 16px;
+    }
+
+    .search-section {
+        padding: 28px;
+    }
+
+    .weather-card {
+        padding: 32px;
+    }
+
+    .weather-main {
+        padding: 35px 0;
+    }
+
+    .weather-icon {
+        font-size: 65px;
+    }
+
+    .weather-temperature {
+        font-size: 58px;
+    }
+
+    .weather-details {
+        gap: 18px;
+    }
+
+    .list-section {
+        padding: 28px;
+    }
+
+}
