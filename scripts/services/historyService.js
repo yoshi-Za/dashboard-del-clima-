@@ -1,4 +1,3 @@
-
 const HISTORY_KEY = "weatherHistory";
 
 // Obtener el historial guardado
@@ -8,7 +7,6 @@ export function getHistory() {
 
     return history ? JSON.parse(history) : [];
 }
-
 
 // Guardar una ciudad en el historial
 export function saveHistory(city) {
